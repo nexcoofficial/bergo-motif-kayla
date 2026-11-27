@@ -188,7 +188,7 @@ footer{padding:22px 0 8px;text-align:center;font-size:12px;color:var(--mut)}
   <section class="blk">
     <h2>Tanya jawab</h2>
     <details><summary>Apakah warnanya sama dengan foto?</summary><p>Foto diambil dari katalog produk. Warna di layar bisa sedikit berbeda tergantung pengaturan layar.</p></details>
-    <details><summary>Bisa beli lebih dari satu warna?</summary><p>Bisa. Di formulir, tambahkan jumlah pada warna lain yang kamu mau.</p></details>
+    <details><summary>Bisa beli lebih dari satu warna?</summary><p>Bisa. Di formulir, tambahkan jumlah pada warna lain yang kamu mau. Harga paket 2 atau 3 pcs berlaku untuk warna yang sama.</p></details>
     <details><summary>Apakah bahannya menerawang?</summary><p>Bahan jersey Zoya dibuat tebal sehingga tidak menerawang.</p></details>
     <details><summary>Bagaimana cara merawatnya?</summary><p>Cuci tangan dengan deterjen lembut, jangan diperas keras, lalu jemur di tempat teduh.</p></details>
   </section>
@@ -232,7 +232,7 @@ const $=s=>document.querySelector(s);
 const rp=n=>'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 let cur=-1;
 $('#p1').textContent=rp(CFG.price);$('#p2').textContent=rp(CFG.p2);$('#p3').textContent=rp(CFG.p3);
-$('#tn').textContent='Beli 2 pcs total '+rp(CFG.p2*2)+', beli 3 pcs total '+rp(CFG.p3*3)+'. Harga per pcs otomatis turun di formulir.';
+$('#tn').textContent='Beli 2 pcs total '+rp(CFG.p2*2)+', beli 3 pcs total '+rp(CFG.p3*3)+'. Harga paket berlaku untuk warna yang sama; beda warna dihitung satuan.';
 if(REVIEWS.length){$('#rev').style.display='block'}
 const gal=$('#gal');
 GAL.forEach((id,i)=>{const d=document.createElement('div');const im=new Image();im.width=680;im.height=680;im.alt='Bergo motif Kayla foto '+(i+1);im.referrerPolicy='no-referrer';if(i){im.loading='lazy'}else{im.fetchPriority='high'}im.src=IMG+id+'.webp';d.appendChild(im);gal.appendChild(d)});
