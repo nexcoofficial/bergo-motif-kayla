@@ -267,9 +267,9 @@ const gd=$('#gd');GAL.forEach(()=>gd.appendChild(document.createElement('i')));
 const gi=()=>Math.round(gal.scrollLeft/gal.clientWidth);
 const setDots=()=>{const k=gi();[...gd.children].forEach((d,j)=>d.classList.toggle('on',j===k))};
 gal.addEventListener('scroll',()=>requestAnimationFrame(()=>{setGc();setDots()}),{passive:true});setGc();setDots();
-const goTo=k=>{const n=GAL.length;gal.scrollTo({left:gal.clientWidth*((k+n)%n),behavior:'smooth'})};
 let hold=0,timer;const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function auto(){clearTimeout(timer);if(RM)return;timer=setTimeout(()=>{if(Date.now()-hold>6000&&!document.hidden)goTo(gi()+1);auto()},3500)}
+const goTo=k=>{const n=GAL.length;gal.scrollTo({left:gal.clientWidth*((k+n)%n),behavior:RM?'auto':'smooth'})};
+function auto(){clearTimeout(timer);timer=setTimeout(()=>{if(Date.now()-hold>6000&&!document.hidden)goTo(gi()+1);auto()},3500)}
 ['touchstart','pointerdown','wheel'].forEach(ev=>gal.addEventListener(ev,()=>{hold=Date.now()},{passive:true}));
 $('#gp').onclick=()=>{hold=Date.now();goTo(gi()-1)};$('#gn').onclick=()=>{hold=Date.now();goTo(gi()+1)};
 auto();
