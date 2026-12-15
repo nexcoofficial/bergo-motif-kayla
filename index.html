@@ -140,6 +140,11 @@ details p{padding:0 0 14px;font-size:14.5px;color:var(--mut)}
 .pic img{width:100%;height:auto}
 .pic figcaption{padding:11px 14px;font-size:14px;color:var(--mut)}
 .pic figcaption b{color:var(--ink)}
+.ga{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.88);color:var(--ink);font-size:30px;font-weight:700;line-height:34px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.18);z-index:2}
+.gp{left:10px}.gn{right:10px}
+.gd{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.gd i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);display:block;transition:width .2s}
+.gd i.on{width:20px;border-radius:4px;background:#fff}
 #order{scroll-margin-top:12px}
 footer{padding:22px 0 8px;text-align:center;font-size:12px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
@@ -151,6 +156,9 @@ footer{padding:22px 0 8px;text-align:center;font-size:12px;color:var(--mut)}
 <div class="gal">
   <div class="track" id="gal"></div>
   <span class="gc" id="gc">1/4</span>
+  <button type="button" class="ga gp" id="gp" aria-label="Foto sebelumnya">&#8249;</button>
+  <button type="button" class="ga gn" id="gn" aria-label="Foto berikutnya">&#8250;</button>
+  <div class="gd" id="gd"></div>
 </div>
 
 <div class="w">
@@ -255,7 +263,16 @@ if(REVIEWS.length){$('#rev').style.display='block'}
 const gal=$('#gal');
 GAL.forEach((id,i)=>{const d=document.createElement('div');const im=new Image();im.width=680;im.height=680;im.alt='Bergo motif Kayla foto '+(i+1);im.referrerPolicy='no-referrer';if(i){im.loading='lazy'}else{im.fetchPriority='high'}im.src='images/'+id;d.appendChild(im);gal.appendChild(d)});
 const setGc=()=>{$('#gc').textContent=(Math.round(gal.scrollLeft/gal.clientWidth)+1)+'/'+GAL.length};
-gal.addEventListener('scroll',()=>requestAnimationFrame(setGc),{passive:true});setGc();
+const gd=$('#gd');GAL.forEach(()=>gd.appendChild(document.createElement('i')));
+const gi=()=>Math.round(gal.scrollLeft/gal.clientWidth);
+const setDots=()=>{const k=gi();[...gd.children].forEach((d,j)=>d.classList.toggle('on',j===k))};
+gal.addEventListener('scroll',()=>requestAnimationFrame(()=>{setGc();setDots()}),{passive:true});setGc();setDots();
+const goTo=k=>{const n=GAL.length;gal.scrollTo({left:gal.clientWidth*((k+n)%n),behavior:'smooth'})};
+let hold=0,timer;const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function auto(){clearTimeout(timer);if(RM)return;timer=setTimeout(()=>{if(Date.now()-hold>6000&&!document.hidden)goTo(gi()+1);auto()},3500)}
+['touchstart','pointerdown','wheel'].forEach(ev=>gal.addEventListener(ev,()=>{hold=Date.now()},{passive:true}));
+$('#gp').onclick=()=>{hold=Date.now();goTo(gi()-1)};$('#gn').onclick=()=>{hold=Date.now();goTo(gi()+1)};
+auto();
 const tl=$('#tiles');
 COLORS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='t';b.setAttribute('aria-label',c[0]);
  const ph=document.createElement('span');ph.className='ph';
